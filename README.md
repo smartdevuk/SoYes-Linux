@@ -1,5 +1,7 @@
 # SoYes for Linux
 
+[SoYes website](https://soyes.app/) · [Screenshots](https://soyes.app/#screenshots) · [All downloads](https://soyes.app/#downloads)
+
 **Your whole music library, in any room.** Pick a mix, group speakers or move the music to your next room without leaving the player. SoYes runs on Linux desktops and in the Linux environment on ChromeOS.
 
 [![SoYes with Quick Play, room volumes, the queue and recently played media](docs/home.png)](docs/home.png)
