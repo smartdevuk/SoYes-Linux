@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=SoYes
+Comment=Play your music library, podcasts and radio on Sonos or this device
+Exec=soyes
+Icon=soyes
+Terminal=false
+StartupNotify=true
+StartupWMClass=SoYes
+Categories=AudioVideo;Audio;Player;
+Keywords=Sonos;Music;Radio;Podcast;Audiobook;SMB;
