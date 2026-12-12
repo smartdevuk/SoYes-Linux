@@ -38,7 +38,7 @@ SoYes scans the folders itself. It can find music beyond the [65,000-track limit
 
 - **Quick Play** rotates artists across up to 24 tracks. Try Indie, UK indie, Rock, Pop, Classical and All songs. Summer and Christmas appear in season when matching music is available.
 - **Recently played** brings songs, stations, mixes, playlists, episodes and books back to the home screen. Playback positions and bookmarks stay on this device.
-- **Podcasts** supports show search, RSS or Atom addresses, OPML import and export, episode notes and published chapters. Transfer subscriptions from Wave using OPML.
+- **Podcasts** supports show search, RSS or Atom addresses, OPML import and export, episode notes and published chapters. Transfer subscriptions from SoYes for Android using OPML.
 - **Radio** combines stations saved on Sonos with local favourites, direct streams and the Radio Browser directory.
 - **Queue** supports play next, append, drag to reorder, remove and save. Play now replaces the current music queue. A live stream can play separately from it.
 - **Linux media controls** use MPRIS to control the selected output on compatible desktops. ChromeOS decides which system keys reach Linux.
@@ -59,7 +59,7 @@ Adjust bass, treble, balance, loudness, sleep timers, crossfade and alarms. Rena
 
 Screenshots show the interface with fictional rooms and listening data. Tests cover a synthetic 95,001-track catalogue, simulated Sonos commands, audio streaming, seeking and desktop controls. The extracted amd64 package ran on Debian 13 with GTK, WebKit and generated WAV audio in a virtual display. The arm64 controller passed the interface smoke test under QEMU. Physical Chromebooks, audio output, NAS authentication, live speaker playback and the ChromeOS forwarding path still need hardware verification.
 
-SoYes controls an existing household. Keep the official Sonos app for adding products, stereo or home cinema setup, firmware, Wi-Fi, Trueplay measurement, service accounts, music share credentials and ownership changes. Service catalogues, DRM, model restrictions and speaker queue or codec limits still apply. SoYes does not synchronise Wave history or playlists.
+SoYes controls an existing household. Keep the official Sonos app for adding products, stereo or home cinema setup, firmware, Wi-Fi, Trueplay measurement, service accounts, music share credentials and ownership changes. Service catalogues, DRM, model restrictions and speaker queue or codec limits still apply. Listening history and playlists stay on this device.
 
 **Shortcuts** · Ctrl K searches · G opens rooms · Q opens the queue · Space plays or pauses · ? shows the full list.
 
