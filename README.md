@@ -8,14 +8,14 @@ Free and open source. [MIT licence](LICENSE) for SoYes code. No SoYes account or
 
 [![SoYes with Quick Play, room volumes, the queue and recently played media](docs/home.png)](docs/home.png)
 
-## Download · 0.2.1 preview
+## Download · 3.2.0
 
 | Linux architecture | Installer |
 | --- | --- |
-| Intel or AMD 64-bit · `amd64` | **[Download soyes_0.2.1_amd64.deb](https://github.com/smartdevuk/SoYes-Linux/releases/download/v0.2.1-preview.1/soyes_0.2.1_amd64.deb)** |
-| ARM 64-bit · `arm64` | **[Download soyes_0.2.1_arm64.deb](https://github.com/smartdevuk/SoYes-Linux/releases/download/v0.2.1-preview.1/soyes_0.2.1_arm64.deb)** |
+| Intel or AMD 64-bit · `amd64` | **[Download soyes_3.2.0_amd64.deb](https://github.com/smartdevuk/SoYes-Linux/releases/download/v3.2.0/soyes_3.2.0_amd64.deb)** |
+| ARM 64-bit · `arm64` | **[Download soyes_3.2.0_arm64.deb](https://github.com/smartdevuk/SoYes-Linux/releases/download/v3.2.0/soyes_3.2.0_arm64.deb)** |
 
-[Release notes](https://github.com/smartdevuk/SoYes-Linux/releases/tag/v0.2.1-preview.1) · [Package mirror](downloads/) · [Checksums](downloads/SHA256SUMS) · [Setup and troubleshooting](GUIDE.md) · [Windows edition](https://github.com/smartdevuk/SoYes)
+[Release notes](https://github.com/smartdevuk/SoYes-Linux/releases/tag/v3.2.0) · [Package mirror](downloads/) · [Checksums](downloads/SHA256SUMS) · [Setup and troubleshooting](GUIDE.md) · [Windows edition](https://github.com/smartdevuk/SoYes)
 
 Run `dpkg --print-architecture` in Terminal if unsure. The packages target Debian 12 and 13 with a graphical session and current security updates. Both packages are unsigned. Installation needs internet access for the desktop and audio dependencies.
 
@@ -24,7 +24,7 @@ Run `dpkg --print-architecture` in Terminal if unsure. The packages target Debia
 **Debian desktop** — From the folder containing the downloaded package, run the following command.
 
 ```sh
-sudo apt install "./soyes_0.2.1_$(dpkg --print-architecture).deb"
+sudo apt install "./soyes_3.2.0_$(dpkg --print-architecture).deb"
 ```
 
 ## First listen
@@ -36,7 +36,9 @@ sudo apt install "./soyes_0.2.1_$(dpkg --print-architecture).deb"
 
 [![Linux library settings showing a folder mapped to a Sonos network path](docs/settings.png)](docs/settings.png)
 
-## A few things to try in 0.2
+**[Check for updates](GUIDE.md#check-for-updates)** in Settings. Optionally check once a day while SoYes is open. You choose when to install a release.
+
+## A few things to try in 3.2
 
 - **Fit a mix to the time you have.** Pick 20 minutes in Quick Play. SoYes chooses whole songs from your library, shows the total and lets you save the result. See estimated start times in a normal playing queue.
 - **Answer the door.** Press **V** to turn the playing group down for a moment. Press it again to restore just the rooms that still have the quieter levels.
@@ -91,7 +93,7 @@ Adjust bass, treble, balance, loudness, sleep timers, crossfade and alarms. Rena
 
 [![System view showing the selected speaker, sound controls, alarms and library tools](docs/system.png)](docs/system.png)
 
-### What to expect from this preview
+### Testing and compatibility
 
 Screenshots show fictional listening data. Tests include a 95,001-track index, simulated speaker commands, local audio and guest sessions. The Linux workflow builds both Debian packages and runs the extracted amd64 app in GTK/WebKit with a virtual display, including WAV playback, pause, MP4 decoding and MP3 encoding. Physical Chromebooks and the arm64 package need a device check. The Linux environment on ChromeOS may prevent inbound connections for browser sharing and video sync. Real Sonos playback, network shares and room timing still need listening checks.
 

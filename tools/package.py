@@ -70,7 +70,7 @@ def build(arch):
         dest.chmod(0o755 if dest.name == 'soyes' else 0o644)
     size = sum((f.stat().st_size+1023)//1024 for f in pkg.rglob('*') if f.is_file())
     (pkg / 'DEBIAN/control').write_text(f"""Package: soyes
-Version: {version}~preview1
+Version: {version}
 Architecture: {arch}
 Section: sound
 Priority: optional

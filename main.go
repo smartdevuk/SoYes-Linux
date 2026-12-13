@@ -92,6 +92,8 @@ func (a *app) configure(b json.RawMessage) error {
 
 func (a *app) invoke(action string, b json.RawMessage) (any, error) {
 	switch action {
+	case "updates.check", "updates.view":
+		return updateAction(action, b)
 	case "film.tab", "film.tabStop", "film.tabStatus", "film.youtube":
 		return a.watch(action, b)
 	}
