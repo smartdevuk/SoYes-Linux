@@ -16,7 +16,7 @@ base = Path(tmp.name)
 os.environ["XDG_CONFIG_HOME"] = str(base / "profile")
 subprocess.run(["dpkg-deb", "-x", sys.argv[1], base], check=True)
 sys.path.insert(0, str(base / "usr/lib/soyes"))
-from launcher import GLib, SoYes, share_uri
+from launcher import GLib, SoYes, WebKit2, share_uri
 
 assert share_uri("//NAS/Old #1/AB%CD") == "smb://NAS/Old%20%231/AB%25CD"
 for path in ("//user@server/folder", "//host/../path", "//host/share/..", "https://example.com/"):
@@ -54,7 +54,8 @@ checks = [
 if os.environ.get("SOYES_VIDEO"):
     video = base64.b64encode(Path(os.environ["SOYES_VIDEO"]).read_bytes()).decode("ascii")
     engine = Path(__file__).with_name("gtk_video.js").read_text().replace("__MOVIE__", video)
-    checks.extend([("true",engine), ("window.videoCheck === 'PASS'", "")])
+    checks.extend([("true",engine), ("window.videoCheck === 'PASS'", ""),
+                   ("window.videoCheck === 'ONLINE PASS'", "")])
 
 
 def tick():
@@ -81,6 +82,13 @@ def result(view, response, _):
                 app.control("pause", {})
             if step == 10:
                 assert app.player.status == "Paused", app.player.status
+            if step == 12:
+                injected = WebKit2.UserScript.new(
+                    Path(__file__).with_name("gtk_youtube.js").read_text(),
+                    WebKit2.UserContentInjectedFrames.TOP_FRAME, WebKit2.UserScriptInjectionTime.START,
+                    None, None)
+                view.get_user_content_manager().add_script(injected)
+                view.reload()
             if step == len(checks)-1:
                 passed = True
                 app.window.destroy()
@@ -104,9 +112,9 @@ def timeout():
 
 
 GLib.timeout_add(400, tick)
-GLib.timeout_add_seconds(45, timeout)
+GLib.timeout_add_seconds(70, timeout)
 app.run([])
 assert passed and app.proc.poll() == 0, (step, app.proc.poll())
 print("PASS packaged GTK/WebKit app, folder bridge, scan, WAV playback, desktop pause and shutdown")
 if os.environ.get("SOYES_VIDEO"):
-    print("PASS GTK WebKit MP4 playback, audio worklet and MP3 encoding")
+    print("PASS GTK WebKit MP4 playback, audio worklet, MP3 encoding and YouTube fixture with seek and Measure")
