@@ -12,7 +12,7 @@ python3 tools/package.py
 (cd downloads && sha256sum -c SHA256SUMS)
 ```
 
-The script bundles the fonts and React UI, runs Go tests and builds static Go controllers for amd64 and arm64. It combines each one with the same GTK launcher, MPRIS module, icon, notices, guide and desktop entry. No maintainer scripts are required. The unsigned packages are in `downloads`. The Debian package version is `0.1.0~preview1`.
+The script bundles the fonts and React UI, runs Go tests and builds static Go controllers for amd64 and arm64. It combines each one with the same GTK launcher, MPRIS module, icon, notices, guide and desktop entry. No maintainer scripts are required. The unsigned packages are in `downloads`. The Debian package version is `0.2.0~preview1`.
 
 ## Run from source and test
 
@@ -24,7 +24,7 @@ go build -o out/soyes-dev .
 go test -race ./...
 go vet ./...
 dbus-run-session -- /usr/bin/python3 -B tests/test_mpris.py
-dbus-run-session -- /usr/bin/python3 -B tests/gtk_smoke.py "downloads/soyes_0.1.0_$(dpkg --print-architecture).deb"
+dbus-run-session -- /usr/bin/python3 -B tests/gtk_smoke.py "downloads/soyes_0.2.0_$(dpkg --print-architecture).deb"
 ```
 
 The GTK smoke test needs a graphical display. It extracts the package to a temporary folder and supplies a generated file through a simulated folder choice. It exercises the real message bridge, playback, metadata, pause and controller shutdown. Use `out/pkg-amd64/usr/bin/soyes` or `out/pkg-arm64/usr/bin/soyes` to launch the corresponding staged desktop build.
@@ -41,3 +41,16 @@ python3 tests/browser.py
 Set `CHROME_BIN` to an existing Chromium executable if required. The browser harness uses fictional listening data, regenerates screenshots, checks desktop layouts and exercises room and queue actions. The smoke test uses generated WAV files, a disposable library and the real controller. The Go suite includes simulated Sonos responses, relay access checks and large catalogue tests.
 
 `./out/soyes-dev -serve -data /path/to/test-profile` prints a private loopback URL for development. Keep the URL private. The browser-only session omits GTK folder selection, automatic SMB mounting and MPRIS. Optional waveform analysis for additional formats can use `SOYES_FFMPEG=/usr/bin/ffmpeg` with a trusted local installation.
+
+## Rooms, sharing and video checks
+
+Build the UI and `out/soyes-dev` first. The guest tests open an isolated loopback listener and use simulated playback. They exercise two separate links, voting, transport, the volume ceiling, disconnection and layouts from phone to tablet. Point `SOYES_BROWSER_TEST` at a Python executable with Playwright installed. Install Chromium or set `CHROME_BIN`. For WebKit, install the Playwright WebKit browser and set `SOYES_WEBKIT=1`.
+
+```sh
+node --test tests/*.mjs
+SOYES_BROWSER_TEST="$(command -v python3)" go test -count=1 -v ./internal/party
+ffmpeg -v error -f lavfi -i testsrc2=size=480x270:rate=25 -f lavfi -i sine=frequency=480:sample_rate=48000 -t 12 -c:v libx264 -preset ultrafast -pix_fmt yuv420p -g 25 -c:a aac -ac 2 out/sample.mp4
+SOYES_VIDEO="$PWD/out/sample.mp4" python3 tests/browser.py film.py
+```
+
+The video test uses generated sound and a simulated receiver. It checks the encoded notes, silence and soundtrack, calibration, pause, seek and cleanup. FFmpeg is used in this test, and the application uses its own [replaceable encoder](third_party/README.md). Physical speaker latency depends on the household.

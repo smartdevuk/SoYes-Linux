@@ -1,19 +1,21 @@
 # SoYes for Linux
 
-[SoYes website](https://soyes.app/) · [Screenshots](https://soyes.app/#screenshots) · [All downloads](https://soyes.app/#downloads)
+[SoYes website](https://soyes.app/) · [Screenshots](https://soyes.app/#screenshots) · [All releases](https://github.com/smartdevuk/SoYes-Linux/releases)
+
+Free and open source. [MIT licence](LICENSE) for SoYes code. No SoYes account or subscription is required.
 
 **Your whole music library, in any room.** Pick a mix, group speakers or move the music to your next room without leaving the player. SoYes runs on Linux desktops and in the Linux environment on ChromeOS.
 
 [![SoYes with Quick Play, room volumes, the queue and recently played media](docs/home.png)](docs/home.png)
 
-## Download · 0.1.0 preview
+## Download · 0.2.0 preview
 
 | Linux architecture | Installer |
 | --- | --- |
-| Intel or AMD 64-bit · `amd64` | **[Download soyes_0.1.0_amd64.deb](https://github.com/smartdevuk/SoYes-Linux/releases/download/v0.1.0-preview/soyes_0.1.0_amd64.deb)** |
-| ARM 64-bit · `arm64` | **[Download soyes_0.1.0_arm64.deb](https://github.com/smartdevuk/SoYes-Linux/releases/download/v0.1.0-preview/soyes_0.1.0_arm64.deb)** |
+| Intel or AMD 64-bit · `amd64` | **[Download soyes_0.2.0_amd64.deb](https://github.com/smartdevuk/SoYes-Linux/releases/download/v0.2.0-preview.1/soyes_0.2.0_amd64.deb)** |
+| ARM 64-bit · `arm64` | **[Download soyes_0.2.0_arm64.deb](https://github.com/smartdevuk/SoYes-Linux/releases/download/v0.2.0-preview.1/soyes_0.2.0_arm64.deb)** |
 
-[Release notes](https://github.com/smartdevuk/SoYes-Linux/releases/tag/v0.1.0-preview) · [Package mirror](downloads/) · [Checksums](downloads/SHA256SUMS) · [Setup and troubleshooting](GUIDE.md) · [Windows edition](https://github.com/smartdevuk/SoYes)
+[Release notes](https://github.com/smartdevuk/SoYes-Linux/releases/tag/v0.2.0-preview.1) · [Package mirror](downloads/) · [Checksums](downloads/SHA256SUMS) · [Setup and troubleshooting](GUIDE.md) · [Windows edition](https://github.com/smartdevuk/SoYes)
 
 Run `dpkg --print-architecture` in Terminal if unsure. The packages target Debian 12 and 13 with a graphical session and current security updates. Both packages are unsigned. Installation needs internet access for the desktop and audio dependencies.
 
@@ -22,7 +24,7 @@ Run `dpkg --print-architecture` in Terminal if unsure. The packages target Debia
 **Debian desktop** — From the folder containing the downloaded package, run the following command.
 
 ```sh
-sudo apt install "./soyes_0.1.0_$(dpkg --print-architecture).deb"
+sudo apt install "./soyes_0.2.0_$(dpkg --print-architecture).deb"
 ```
 
 ## First listen
@@ -33,6 +35,34 @@ sudo apt install "./soyes_0.1.0_$(dpkg --print-architecture).deb"
 4. Check the room volume and click a **Quick Play** mix. Right-click it to see the selection or save a playlist.
 
 [![Linux library settings showing a folder mapped to a Sonos network path](docs/settings.png)](docs/settings.png)
+
+## A few things to try in 0.2
+
+- **Fit a mix to the time you have.** Pick 20 minutes in Quick Play. SoYes chooses whole songs from your library, shows the total and lets you save the result. See estimated start times in a normal playing queue.
+- **Answer the door.** Press **V** to turn the playing group down for a moment. Press it again to restore just the rooms that still have the quieter levels.
+- **Set up breakfast once.** Save your rooms, volumes, optional music, EQ and sleep timer in a scene. Review the changes before moving rooms or raising levels.
+- **See what’s playing around the house.** Open **Speakers** for separate playback controls, or confirm **Pause all**.
+- **Watch a local video with sound on Sonos.** [Measure the delay by ear](GUIDE.md#video-sync) and hold back the picture. It works with supported files in SoYes. Other video apps keep their own timing.
+
+[![SoYes planning a mix with whole tracks to fit 15 minutes](docs/timed.png)](docs/timed.png)
+
+## Check lip sync in 20 seconds
+
+[Download the timing clip](https://github.com/smartdevuk/SoYes/releases/download/v0.2.0-preview.1/SoYes-Sync-Check.mp4) (1.5 MB, MP4). Open it in **Speakers → Rooms → Sync a local video**. Check the volume first. This replaces the current source. Use **Measure** to estimate how long sound takes to arrive, then play the clip.
+
+The chime should sound as the dot crosses the centre. If the dot gets there first, delay the picture a little more. If you hear the chime first, bring it forward. SoYes remembers the setting for the main room. [How it works and what can affect it](GUIDE.md#video-sync)
+
+[![SoYes playing the timing reference with a room-specific picture delay](docs/film.png)](docs/film.png)
+
+## Listen together
+
+Use **Speakers → Listen together** on a trusted home network. Share a mix or playlist. Friends scan a code and vote from a browser. Only you can put a pick in the Sonos queue. No guest account, app download or hosted room is needed.
+
+Want a kitchen remote? Give a trusted person the separate **Tablet remote** code. Use an iPad, an Android tablet or a phone to see the queue, change tracks and request volume up to your chosen group limit. Leave the computer awake. **Sharing** takes you back to the controls from any page.
+
+[![The responsive tablet remote with now playing, volume, queue and voting](docs/tablet.png)](docs/tablet.png)
+
+Anyone with a link on the network has its permissions. Local HTTP is unencrypted. End sharing to revoke both codes. They also expire after four hours. [How sharing works](GUIDE.md#listen-together) · [Guest view](docs/guest.png) · [Host view](docs/together.png) · [Room scene](docs/scene.png)
 
 ### A library beyond the speaker index
 
@@ -59,11 +89,11 @@ Adjust bass, treble, balance, loudness, sleep timers, crossfade and alarms. Rena
 
 ### What to expect from this preview
 
-Screenshots show the interface with fictional rooms and listening data. Tests cover a synthetic 95,001-track catalogue, simulated Sonos commands, audio streaming, seeking and desktop controls. The extracted amd64 package ran on Debian 13 with GTK, WebKit and generated WAV audio in a virtual display. The arm64 controller passed the interface smoke test under QEMU. Physical Chromebooks, audio output, NAS authentication, live speaker playback and the ChromeOS forwarding path still need hardware verification.
+Screenshots show fictional listening data. Tests include a 95,001-track index, simulated speaker commands, local audio and guest sessions. The Linux workflow builds both Debian packages and runs the extracted amd64 app in GTK/WebKit with a virtual display, including WAV playback, pause, MP4 decoding and MP3 encoding. Physical Chromebooks and the arm64 package need a device check. The Linux environment on ChromeOS may prevent inbound connections for browser sharing and video sync. Real Sonos playback, network shares and room timing still need listening checks.
 
 SoYes controls an existing household. Keep the official Sonos app for adding products, stereo or home cinema setup, firmware, Wi-Fi, Trueplay measurement, service accounts, music share credentials and ownership changes. Service catalogues, DRM, model restrictions and speaker queue or codec limits still apply. Listening history and playlists stay on this device.
 
-**Shortcuts** · Ctrl K searches · G opens rooms · Q opens the queue · Space plays or pauses · ? shows the full list.
+**Shortcuts** · Ctrl K searches · G opens rooms · V lowers or restores the group · Q opens the queue · Space plays or pauses · ? shows the full list.
 
 [Build, test and package](BUILD.md) · [Third-party notices](NOTICES.txt)
 
