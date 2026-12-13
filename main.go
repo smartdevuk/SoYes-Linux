@@ -32,6 +32,8 @@ import (
 var web embed.FS
 
 type app struct {
+	sharing          sharing
+	viewing          viewing
 	dir, host, token string
 	mu               sync.Mutex
 	speakers         *sonos.Controller
@@ -88,6 +90,12 @@ func (a *app) configure(b json.RawMessage) error {
 }
 
 func (a *app) invoke(action string, b json.RawMessage) (any, error) {
+	if strings.HasPrefix(action, "film.") {
+		return a.movie(action, b)
+	}
+	if strings.HasPrefix(action, "party.") {
+		return a.party(action, b)
+	}
 	if strings.HasPrefix(action, "catalog.") {
 		return a.library.Call(action, b)
 	}
@@ -206,7 +214,7 @@ func (a *app) handler() http.Handler {
 		w.Header().Set("Referrer-Policy", "no-referrer")
 		w.Header().Set("X-Content-Type-Options", "nosniff")
 		w.Header().Set("Cross-Origin-Resource-Policy", "same-origin")
-		w.Header().Set("Content-Security-Policy", "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' http: https: data:; media-src 'self' http: https:; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'none'")
+		w.Header().Set("Content-Security-Policy", "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' http: https: data:; media-src 'self' blob: http: https:; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'none'")
 		if r.Host != a.host || r.Header.Get("Sec-Fetch-Site") == "cross-site" {
 			http.Error(w, "Forbidden", 403)
 			return
@@ -259,6 +267,8 @@ func run() error {
 	defer a.shows.Close()
 	a.media = audio.New(a.library)
 	defer a.media.Close()
+	defer a.sharing.close()
+	defer a.viewing.close()
 	if saved, err := a.prefs("load", nil); err != nil {
 		return err
 	} else if b, ok := saved.(json.RawMessage); ok {
