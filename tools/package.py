@@ -32,7 +32,7 @@ def licenses():
         module = Path(subprocess.check_output(['go', 'list', '-m', '-f', '{{.Dir}}', dep], text=True).strip())
         path = next(p for p in (module/'LICENSE', module/'UNLICENSE', module/'LICENSE.txt',module/'LICENSE.md') if p.exists())
         data += notice(dep, path)
-    for dep in ['react','react-dom','scheduler','qrcode.react','lucide-react','@fontsource-variable/inter',
+    for dep in ['react','react-dom','scheduler','qrcode.react','lucide-react','media-captions','@fontsource-variable/inter',
                 '@fontsource-variable/space-grotesk','@fontsource/ibm-plex-mono']:
         data += notice(dep, Path('node_modules')/dep/'LICENSE')
     data += '\n\nQR Code generator library (TypeScript)\nCopyright (c) Project Nayuki. MIT licence as reproduced above.\n'
@@ -77,7 +77,7 @@ Priority: optional
 Maintainer: smartdevuk <smartdevuk@users.noreply.github.com>
 Homepage: https://github.com/smartdevuk/SoYes-Linux
 Installed-Size: {size}
-Depends: python3 (>= 3.11), python3-gi, gir1.2-gtk-3.0, gir1.2-webkit2-4.1 (>= 2.40), gstreamer1.0-plugins-base, gstreamer1.0-plugins-good, gstreamer1.0-libav, gvfs-backends, gvfs-fuse, ca-certificates
+Depends: python3 (>= 3.11), python3-gi, gir1.2-gtk-3.0, gir1.2-webkit2-4.1 (>= 2.40), gstreamer1.0-plugins-base, gstreamer1.0-plugins-good, gstreamer1.0-libav, gvfs-backends, gvfs-fuse, ca-certificates, xdg-utils
 Recommends: gstreamer1.0-pulseaudio, gstreamer1.0-plugins-bad, dbus-user-session
 Description: Local music library and independent multi-room Sonos controller
  Play music, podcasts, radio and audiobooks. Browse mounted shares,

@@ -32,6 +32,7 @@ import (
 var web embed.FS
 
 type app struct {
+	tabs             tabLinks
 	sharing          sharing
 	viewing          viewing
 	dir, host, token string
@@ -90,6 +91,10 @@ func (a *app) configure(b json.RawMessage) error {
 }
 
 func (a *app) invoke(action string, b json.RawMessage) (any, error) {
+	switch action {
+	case "film.tab", "film.tabStop", "film.tabStatus", "film.youtube":
+		return a.watch(action, b)
+	}
 	if strings.HasPrefix(action, "film.") {
 		return a.movie(action, b)
 	}
@@ -269,6 +274,7 @@ func run() error {
 	defer a.media.Close()
 	defer a.sharing.close()
 	defer a.viewing.close()
+	defer a.tabs.stop()
 	if saved, err := a.prefs("load", nil); err != nil {
 		return err
 	} else if b, ok := saved.(json.RawMessage); ok {

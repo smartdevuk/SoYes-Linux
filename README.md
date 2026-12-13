@@ -8,14 +8,14 @@ Free and open source. [MIT licence](LICENSE) for SoYes code. No SoYes account or
 
 [![SoYes with Quick Play, room volumes, the queue and recently played media](docs/home.png)](docs/home.png)
 
-## Download · 0.2.0 preview
+## Download · 0.2.1 preview
 
 | Linux architecture | Installer |
 | --- | --- |
-| Intel or AMD 64-bit · `amd64` | **[Download soyes_0.2.0_amd64.deb](https://github.com/smartdevuk/SoYes-Linux/releases/download/v0.2.0-preview.1/soyes_0.2.0_amd64.deb)** |
-| ARM 64-bit · `arm64` | **[Download soyes_0.2.0_arm64.deb](https://github.com/smartdevuk/SoYes-Linux/releases/download/v0.2.0-preview.1/soyes_0.2.0_arm64.deb)** |
+| Intel or AMD 64-bit · `amd64` | **[Download soyes_0.2.1_amd64.deb](https://github.com/smartdevuk/SoYes-Linux/releases/download/v0.2.1-preview.1/soyes_0.2.1_amd64.deb)** |
+| ARM 64-bit · `arm64` | **[Download soyes_0.2.1_arm64.deb](https://github.com/smartdevuk/SoYes-Linux/releases/download/v0.2.1-preview.1/soyes_0.2.1_arm64.deb)** |
 
-[Release notes](https://github.com/smartdevuk/SoYes-Linux/releases/tag/v0.2.0-preview.1) · [Package mirror](downloads/) · [Checksums](downloads/SHA256SUMS) · [Setup and troubleshooting](GUIDE.md) · [Windows edition](https://github.com/smartdevuk/SoYes)
+[Release notes](https://github.com/smartdevuk/SoYes-Linux/releases/tag/v0.2.1-preview.1) · [Package mirror](downloads/) · [Checksums](downloads/SHA256SUMS) · [Setup and troubleshooting](GUIDE.md) · [Windows edition](https://github.com/smartdevuk/SoYes)
 
 Run `dpkg --print-architecture` in Terminal if unsure. The packages target Debian 12 and 13 with a graphical session and current security updates. Both packages are unsigned. Installation needs internet access for the desktop and audio dependencies.
 
@@ -24,7 +24,7 @@ Run `dpkg --print-architecture` in Terminal if unsure. The packages target Debia
 **Debian desktop** — From the folder containing the downloaded package, run the following command.
 
 ```sh
-sudo apt install "./soyes_0.2.0_$(dpkg --print-architecture).deb"
+sudo apt install "./soyes_0.2.1_$(dpkg --print-architecture).deb"
 ```
 
 ## First listen
@@ -42,17 +42,21 @@ sudo apt install "./soyes_0.2.0_$(dpkg --print-architecture).deb"
 - **Answer the door.** Press **V** to turn the playing group down for a moment. Press it again to restore just the rooms that still have the quieter levels.
 - **Set up breakfast once.** Save your rooms, volumes, optional music, EQ and sleep timer in a scene. Review the changes before moving rooms or raising levels.
 - **See what’s playing around the house.** Open **Speakers** for separate playback controls, or confirm **Pause all**.
-- **Watch a local video with sound on Sonos.** [Measure the delay by ear](GUIDE.md#video-sync) and hold back the picture. It works with supported files in SoYes. Other video apps keep their own timing.
+- **Watch with Sonos.** Open **Video** for local files, full screen, preview scrubbing, subtitles and [room-by-room timing](GUIDE.md#video-sync). The beta tab player can delay a shared Chrome or Edge tab by up to three seconds.
 
 [![SoYes planning a mix with whole tracks to fit 15 minutes](docs/timed.png)](docs/timed.png)
 
-## Check lip sync in 20 seconds
+## Watch with Sonos
 
-[Download the timing clip](https://github.com/smartdevuk/SoYes/releases/download/v0.2.0-preview.1/SoYes-Sync-Check.mp4) (1.5 MB, MP4). Open it in **Speakers → Rooms → Sync a local video**. Check the volume first. This replaces the current source. Use **Measure** to estimate how long sound takes to arrive, then play the clip.
+[![SoYes Video with the selected rooms, local video and browser tools](docs/video.png)](docs/video.png)
+
+Choose **Video → Try the 20s clip** to check lip sync without downloading a file. Check the room volume, connect the soundtrack and use **Measure** for a starting estimate. Connecting replaces the current source. You can also [download the timing clip](docs/SoYes-Sync-Check.mp4).
 
 The chime should sound as the dot crosses the centre. If the dot gets there first, delay the picture a little more. If you hear the chime first, bring it forward. SoYes remembers the setting for the main room. [How it works and what can affect it](GUIDE.md#video-sync)
 
 [![SoYes playing the timing reference with a room-specific picture delay](docs/film.png)](docs/film.png)
+
+Search YouTube or paste a link to open it in your browser. For other videos you have permission to share, choose **Open tab player** and share one tab with audio. Use the original tab to play, pause and seek. See the [browser guide](GUIDE.md#watch-a-browser-tab-beta) for the limits.
 
 ## Listen together
 

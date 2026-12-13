@@ -12,7 +12,7 @@ python3 tools/package.py
 (cd downloads && sha256sum -c SHA256SUMS)
 ```
 
-The script bundles the fonts and React UI, runs Go tests and builds static Go controllers for amd64 and arm64. It combines each one with the same GTK launcher, MPRIS module, icon, notices, guide and desktop entry. No maintainer scripts are required. The unsigned packages are in `downloads`. The Debian package version is `0.2.0~preview1`.
+The script bundles the fonts and React UI, runs Go tests and builds static Go controllers for amd64 and arm64. It combines each one with the same GTK launcher, MPRIS module, icon, notices, guide and desktop entry. No maintainer scripts are required. The unsigned packages are in `downloads`. The Debian package version is `0.2.1~preview1`.
 
 ## Run from source and test
 
@@ -24,7 +24,7 @@ go build -o out/soyes-dev .
 go test -race ./...
 go vet ./...
 dbus-run-session -- /usr/bin/python3 -B tests/test_mpris.py
-dbus-run-session -- /usr/bin/python3 -B tests/gtk_smoke.py "downloads/soyes_0.2.0_$(dpkg --print-architecture).deb"
+dbus-run-session -- /usr/bin/python3 -B tests/gtk_smoke.py "downloads/soyes_0.2.1_$(dpkg --print-architecture).deb"
 ```
 
 The GTK smoke test needs a graphical display. It extracts the package to a temporary folder and supplies a generated file through a simulated folder choice. It exercises the real message bridge, playback, metadata, pause and controller shutdown. Use `out/pkg-amd64/usr/bin/soyes` or `out/pkg-arm64/usr/bin/soyes` to launch the corresponding staged desktop build.
@@ -54,3 +54,10 @@ SOYES_VIDEO="$PWD/out/sample.mp4" python3 tests/browser.py film.py
 ```
 
 The video test uses generated sound and a simulated receiver. It checks the encoded notes, silence and soundtrack, calibration, pause, seek and cleanup. FFmpeg is used in this test, and the application uses its own [replaceable encoder](third_party/README.md). Physical speaker latency depends on the household.
+
+
+### Video player regression checks
+
+Run `tests/browser.py player.py` with the same Python environment as `film.py` for the built-in clip, single seek on release, room volume, subtitles, fullscreen frame checks and the tab-player controls. The source and speaker endpoints are simulated.
+
+For a real encoder and decoder test, set `SOYES_WATCH_BROWSER` to the path to Python with Playwright, set `CHROME_BIN` to Chrome and make FFmpeg available. Run `go test -run TestWatch -v -count=1 .` in the repository root. Add `SOYES_TEST_CHROME_TAB=1` to share a generated clock and tone between two isolated headless Chrome tabs. This test measures picture delay, decodes the MP3 and verifies shutdown.

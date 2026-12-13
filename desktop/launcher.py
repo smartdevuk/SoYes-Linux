@@ -46,6 +46,7 @@ class SoYes(Gtk.Application):
         self.window.set_size_request(780, 550)
         self.window.maximize()
         self.window.connect("destroy", self.shutdown_window)
+        self.window.connect("window-state-event", self.movie_state)
         self.window.add(Gtk.Label(label="Starting SoYes…"))
         self.window.show_all()
         try:
@@ -113,6 +114,11 @@ class SoYes(Gtk.Application):
             script = "window.dispatchEvent(new CustomEvent(" + json.dumps(name) + ", {detail:" + json.dumps(data) + "}))"
             self.view.evaluate_javascript(script, -1, None, None, None, None, None)
 
+    def movie_state(self, _window, event):
+        if self.view and event.changed_mask & Gdk.WindowState.FULLSCREEN:
+            self.dispatch("soyes-fullscreen", bool(event.new_window_state & Gdk.WindowState.FULLSCREEN))
+        return False
+
     def control(self, action, args):
         self.dispatch("soyes-control", {"action": action, "args": args})
 
@@ -129,7 +135,15 @@ class SoYes(Gtk.Application):
             self.dispatch("soyes-result", {"id": request["id"], "data": data, "error": error})
 
         try:
-            if op == "mount":
+            if op == "movieScreen":
+                mode = request.get("mode")
+                if mode == "enter":
+                    self.window.fullscreen()
+                elif mode == "leave":
+                    self.window.unfullscreen()
+                active = bool(self.window.get_window().get_state() & Gdk.WindowState.FULLSCREEN)
+                reply(active if mode == "query" else mode == "enter")
+            elif op == "mount":
                 self.mount(share_uri(request["share"]), reply)
             elif op == "folder":
                 self.choose_folder(reply)
