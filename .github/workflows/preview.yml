@@ -40,7 +40,9 @@ jobs:
       - name: Verify the installed GTK bridge in a temporary desktop session
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends dbus-x11 xvfb xauth gir1.2-gtk-3.0 gir1.2-webkit2-4.1 python3-gi gstreamer1.0-plugins-base gstreamer1.0-plugins-good gstreamer1.0-libav gstreamer1.0-pulseaudio pulseaudio
+          sudo apt-get install -y --no-install-recommends dbus-x11 xvfb xauth gir1.2-gtk-3.0 gir1.2-webkit2-4.1 python3-gi gstreamer1.0-plugins-base gstreamer1.0-plugins-good gstreamer1.0-plugins-bad gstreamer1.0-libav gstreamer1.0-pulseaudio pulseaudio ffmpeg
+          export SOYES_VIDEO="$PWD/out/sample.mp4"
+          ffmpeg -v error -f lavfi -i color=c=blue:size=320x180:rate=25 -f lavfi -i sine=frequency=480:sample_rate=48000 -t 5 -c:v libx264 -preset ultrafast -pix_fmt yuv420p -g 25 -c:a aac -ac 2 "$SOYES_VIDEO"
           dbus-run-session -- /usr/bin/python3 -B tests/test_mpris.py
           pulseaudio --start --exit-idle-time=-1
           xvfb-run -a dbus-run-session -- /usr/bin/python3 -B tests/gtk_smoke.py downloads/soyes_0.2.0_amd64.deb

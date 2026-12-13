@@ -53,7 +53,7 @@ with sync_playwright() as p:
         w.goto(sys.stdin.readline().strip())
         w.get_by_role("button",name="Speakers",exact=True).first.click()
         w.get_by_label("Choose a local video").set_input_files(os.environ["SOYES_VIDEO"])
-        expect(button("Connect soundtrack")).to_be_enabled()
+        expect(button("Connect soundtrack")).to_be_enabled(timeout=16000)
         assert not events
         button("Connect soundtrack").click()
         expect(button("Measure")).to_be_enabled(timeout=16000)
@@ -65,6 +65,15 @@ with sync_playwright() as p:
             button("I hear it").click()
         choose=w.get_by_role("dialog").get_by_role("button",name="Use ",exact=False)
         expect(choose).to_contain_text("ms")
+        initial=int(choose.inner_text().split()[1])
+        button("Check timing").click()
+        expect(button("Listen…")).to_be_disabled()
+        expect(button("Now")).to_be_visible()
+        expect(button("Check timing")).to_be_enabled()
+        button("Later").click()
+        expect(choose).to_contain_text(str(initial+50))
+        button("Earlier").click()
+        expect(choose).to_contain_text(str(initial))
         choose.click()
         slider=w.get_by_label("Picture delay in milliseconds")
         value=int(slider.input_value())
@@ -102,6 +111,12 @@ with sync_playwright() as p:
     except Exception:
         print("Issues",issues,"events",events[-5:])
         print(w.get_by_role("dialog").all_text_contents())
+        print("Media support",w.evaluate("""() => {
+          const v=document.querySelector('.videoSync video') || document.createElement('video')
+          return {width:v.videoWidth,duration:v.duration,state:v.readyState,error:v.error?.code,
+            message:v.error?.message,tracks:v.audioTracks?.length,mp4:v.canPlayType('video/mp4; codecs="avc1.42E01E, mp4a.40.2"'),
+            audio:typeof window.AudioContext,worklet:typeof AudioWorkletNode}
+        }"""))
         w.screenshot(path=str(root/"out"/"film-error.png"))
         raise
     finally:
@@ -120,5 +135,5 @@ for start in range(0,len(s)-400,400):
     freq=sum(1 for i in range(1,len(block)) if block[i-1]<=0<block[i])*20
     for hz in [480,740,990]:
         if abs(hz-freq)<=35:notes[hz]+=1
-assert notes[480]>=50 and notes[740]>=2 and notes[990]>=2 and notes[0]>=40,notes
-print("PASS decoded stereo soundtrack, silent frames and three calibration cues",notes)
+assert notes[480]>=50 and notes[740]>=4 and notes[990]>=4 and notes[0]>=40,notes
+print("PASS decoded stereo soundtrack, silence, three taps and ear check",notes)

@@ -9,6 +9,7 @@ import sys
 import tempfile
 import traceback
 import wave
+import base64
 
 tmp = tempfile.TemporaryDirectory()
 base = Path(tmp.name)
@@ -50,6 +51,12 @@ checks = [
 ]
 
 
+if os.environ.get("SOYES_VIDEO"):
+    video = base64.b64encode(Path(os.environ["SOYES_VIDEO"]).read_bytes()).decode("ascii")
+    engine = Path(__file__).with_name("gtk_video.js").read_text().replace("__MOVIE__", video)
+    checks.extend([("true",engine), ("window.videoCheck === 'PASS'", "")])
+
+
 def tick():
     if not (app.view and app.view.get_uri()):
         return True
@@ -74,6 +81,7 @@ def result(view, response, _):
                 app.control("pause", {})
             if step == 10:
                 assert app.player.status == "Paused", app.player.status
+            if step == len(checks)-1:
                 passed = True
                 app.window.destroy()
                 return
@@ -90,13 +98,15 @@ def timeout():
         def explain(view, response, _):
             print(view.evaluate_javascript_finish(response).to_string()[-850:])
             app.window.destroy()
-        app.view.evaluate_javascript("document.body.innerText", -1, None, None, None, explain, None)
+        app.view.evaluate_javascript("window.videoCheck || document.body.innerText", -1, None, None, None, explain, None)
     else:
         app.window.destroy()
 
 
 GLib.timeout_add(400, tick)
-GLib.timeout_add_seconds(27, timeout)
+GLib.timeout_add_seconds(45, timeout)
 app.run([])
 assert passed and app.proc.poll() == 0, (step, app.proc.poll())
 print("PASS packaged GTK/WebKit app, folder bridge, scan, WAV playback, desktop pause and shutdown")
+if os.environ.get("SOYES_VIDEO"):
+    print("PASS GTK WebKit MP4 playback, audio worklet and MP3 encoding")
