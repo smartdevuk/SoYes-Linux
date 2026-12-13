@@ -55,6 +55,7 @@ if os.environ.get("SOYES_VIDEO"):
     video = base64.b64encode(Path(os.environ["SOYES_VIDEO"]).read_bytes()).decode("ascii")
     engine = Path(__file__).with_name("gtk_video.js").read_text().replace("__MOVIE__", video)
     checks.extend([("true",engine), ("window.videoCheck === 'PASS'", ""),
+                   ("window.videoCheck === 'Confirm room'", "document.querySelector('.videoSync .cue .primary').click()"),
                    ("window.videoCheck === 'ONLINE PASS'", "")])
 
 

@@ -63,7 +63,10 @@
       ;(await wait('result',()=>one('.ytChoice'))).click()
       const play = await wait('confirm',()=>one('.videoSync .cue .primary:enabled'))
       if (!play.innerText.includes('Studio') || opened || one('iframe')) throw Error('Unexpected player')
-      play.click()
+      // Confirm from the GTK view after the control is visible, as with
+      // the earlier local-playback checks. Loading never changes a room.
+      window.videoCheck = 'Confirm room'
+      for (let i=0; i<100 && !one('.moviePlay'); i++) await new Promise(done=>setTimeout(done,50))
       const v = one('.videoSync video')
       await wait('decoded picture and sound',()=> v?.videoWidth && v.currentTime>4 && pushes>5)
       one('.moviePlay').click()
