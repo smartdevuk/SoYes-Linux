@@ -6,7 +6,7 @@
   let pushes = 0, opened = 0, released = false
   const rooms = [{id:'lab', name:'Studio', coordinator:'lab', online:true, volume:15}]
   const responses = {
-    load: {last:'lab', webPictureDelay:{lab:600}},
+    load: {last:'lab', webPictureDelay:{lab:5400}},
     rooms, discover: rooms, queue:{items:[], total:0}, browse:{items:[], total:0},
     status:{item:{}, state:'STOPPED', duration:0, position:0, volume:15},
     'catalog.status':{roots:[]}, 'catalog.list':{items:[],total:0},
@@ -68,7 +68,10 @@
       window.videoCheck = 'Confirm room'
       for (let i=0; i<100 && !one('.moviePlay'); i++) await new Promise(done=>setTimeout(done,50))
       const v = one('.videoSync video')
+      const seconds = ()=>Number(one('.syncDial.counting .syncReadout span')?.textContent)
+      await wait('picture countdown',()=>seconds()>4 && seconds()<=5.4 && v.paused)
       await wait('decoded picture and sound',()=> v?.videoWidth && v.currentTime>4 && pushes>5)
+      if (one('.syncDial.counting') || one('.syncAdjust input').max!=='7000') throw Error('Delay')
       one('.moviePlay').click()
       await wait('paused',()=>one('.moviePlay')?.textContent.trim()==='Play')
       v.dispatchEvent(new KeyboardEvent('keydown',{key:'5',bubbles:true,cancelable:true}))

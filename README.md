@@ -8,14 +8,14 @@ Free and open source. [MIT licence](LICENSE) for SoYes code. No SoYes account or
 
 [![SoYes with Quick Play, room volumes, the queue and recently played media](docs/home.png)](docs/home.png)
 
-## Download · 3.4.0
+## Download · 3.5.0
 
 | Linux architecture | Installer |
 | --- | --- |
-| Intel or AMD 64-bit · `amd64` | **[Download soyes_3.4.0_amd64.deb](https://github.com/smartdevuk/SoYes-Linux/releases/download/v3.4.0/soyes_3.4.0_amd64.deb)** |
-| ARM 64-bit · `arm64` | **[Download soyes_3.4.0_arm64.deb](https://github.com/smartdevuk/SoYes-Linux/releases/download/v3.4.0/soyes_3.4.0_arm64.deb)** |
+| Intel or AMD 64-bit · `amd64` | **[Download soyes_3.5.0_amd64.deb](https://github.com/smartdevuk/SoYes-Linux/releases/download/v3.5.0/soyes_3.5.0_amd64.deb)** |
+| ARM 64-bit · `arm64` | **[Download soyes_3.5.0_arm64.deb](https://github.com/smartdevuk/SoYes-Linux/releases/download/v3.5.0/soyes_3.5.0_arm64.deb)** |
 
-[Release notes](https://github.com/smartdevuk/SoYes-Linux/releases/tag/v3.4.0) · [Package mirror](downloads/) · [Checksums](downloads/SHA256SUMS) · [Setup and troubleshooting](GUIDE.md) · [Windows edition](https://github.com/smartdevuk/SoYes)
+[Release notes](https://github.com/smartdevuk/SoYes-Linux/releases/tag/v3.5.0) · [Package mirror](downloads/) · [Checksums](downloads/SHA256SUMS) · [Setup and troubleshooting](GUIDE.md) · [Windows edition](https://github.com/smartdevuk/SoYes)
 
 Run `dpkg --print-architecture` in Terminal if unsure. The packages target Debian 12 and 13 with a graphical session and current security updates. Both packages are unsigned. Installation needs internet access for the desktop and audio dependencies.
 
@@ -24,7 +24,7 @@ Run `dpkg --print-architecture` in Terminal if unsure. The packages target Debia
 **Debian desktop** — From the folder containing the downloaded package, run the following command.
 
 ```sh
-sudo apt install "./soyes_3.4.0_$(dpkg --print-architecture).deb"
+sudo apt install "./soyes_3.5.0_$(dpkg --print-architecture).deb"
 ```
 
 ## First listen
@@ -56,9 +56,11 @@ Choose **Video → Try the 20s clip** to check lip sync without downloading a fi
 
 The chime should sound as the dot crosses the centre. If the dot gets there first, delay the picture a little more. If you hear the chime first, bring it forward. SoYes remembers the setting for the main room. [How it works and what can affect it](GUIDE.md#video-sync)
 
-[![SoYes playing the timing reference with a room-specific picture delay](docs/film.png)](docs/film.png)
+**Syncing with Sonos** shows how long until the picture starts. Watch the ring count down in seconds and milliseconds after pressing Play or jumping to another scene. This works for both local files and YouTube.
 
-**[Watch YouTube in SoYes](GUIDE.md#watch-youtube-in-soyes).** Choose a room and open **Video**. Search by name or paste a link, including a start time. Pick a video and choose **Measure** to match three chimes to your speakers, or **Play on** to start watching. Switch to full screen, scrub or jump ten seconds in either direction. Your YouTube picture delay is saved per room, up to three seconds.
+[![The SoYes player counting down to the start of the picture with a 5400 ms room delay](docs/film.png)](docs/film.png)
+
+**[Watch YouTube in SoYes](GUIDE.md#watch-youtube-in-soyes).** Choose a room and open **Video**. Search by name or paste a link, including a start time. Pick a video and choose **Measure** to match three chimes to your speakers, or **Play on** to start watching. Switch to full screen, scrub or jump ten seconds in either direction. Your YouTube picture delay is saved per room, up to seven seconds.
 
 Public recordings play directly in the SoYes player. The signed-out interface is unofficial and some videos may be unavailable. For another website, see [sharing a browser tab](GUIDE.md#watch-a-browser-tab-beta).
 

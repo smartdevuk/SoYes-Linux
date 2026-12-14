@@ -12,7 +12,7 @@ python3 tools/package.py
 (cd downloads && sha256sum -c SHA256SUMS)
 ```
 
-The script bundles the fonts and React UI, runs Go tests and builds static Go controllers for amd64 and arm64. It combines each one with the same GTK launcher, MPRIS module, icon, notices, guide and desktop entry. No maintainer scripts are required. The unsigned packages are in `downloads`. The Debian package version is `3.4.0`.
+The script bundles the fonts and React UI, runs Go tests and builds static Go controllers for amd64 and arm64. It combines each one with the same GTK launcher, MPRIS module, icon, notices, guide and desktop entry. No maintainer scripts are required. The unsigned packages are in `downloads`. The Debian package version is `3.5.0`.
 
 ## Run from source and test
 
@@ -24,7 +24,7 @@ go build -o out/soyes-dev .
 go test -race ./...
 go vet ./...
 dbus-run-session -- /usr/bin/python3 -B tests/test_mpris.py
-dbus-run-session -- /usr/bin/python3 -B tests/gtk_smoke.py "downloads/soyes_3.4.0_$(dpkg --print-architecture).deb"
+dbus-run-session -- /usr/bin/python3 -B tests/gtk_smoke.py "downloads/soyes_3.5.0_$(dpkg --print-architecture).deb"
 ```
 
 The GTK smoke test needs a graphical display. It extracts the package to a temporary folder and supplies a generated file through a simulated folder choice. It exercises the real message bridge, playback, metadata, pause and controller shutdown. Use `out/pkg-amd64/usr/bin/soyes` or `out/pkg-arm64/usr/bin/soyes` to launch the corresponding staged desktop build.
