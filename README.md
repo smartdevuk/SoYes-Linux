@@ -8,14 +8,14 @@ Free and open source. [MIT licence](LICENSE) for SoYes code. No SoYes account or
 
 [![SoYes with Quick Play, room volumes, the queue and recently played media](docs/home.png)](docs/home.png)
 
-## Download · 3.5.0
+## Download · 3.5.1
 
 | Linux architecture | Installer |
 | --- | --- |
-| Intel or AMD 64-bit · `amd64` | **[Download soyes_3.5.0_amd64.deb](https://github.com/smartdevuk/SoYes-Linux/releases/download/v3.5.0/soyes_3.5.0_amd64.deb)** |
-| ARM 64-bit · `arm64` | **[Download soyes_3.5.0_arm64.deb](https://github.com/smartdevuk/SoYes-Linux/releases/download/v3.5.0/soyes_3.5.0_arm64.deb)** |
+| Intel or AMD 64-bit · `amd64` | **[Download soyes_3.5.1_amd64.deb](https://github.com/smartdevuk/SoYes-Linux/releases/download/v3.5.1/soyes_3.5.1_amd64.deb)** |
+| ARM 64-bit · `arm64` | **[Download soyes_3.5.1_arm64.deb](https://github.com/smartdevuk/SoYes-Linux/releases/download/v3.5.1/soyes_3.5.1_arm64.deb)** |
 
-[Release notes](https://github.com/smartdevuk/SoYes-Linux/releases/tag/v3.5.0) · [Package mirror](downloads/) · [Checksums](downloads/SHA256SUMS) · [Setup and troubleshooting](GUIDE.md) · [Windows edition](https://github.com/smartdevuk/SoYes)
+[Release notes](https://github.com/smartdevuk/SoYes-Linux/releases/tag/v3.5.1) · [Package mirror](downloads/) · [Checksums](downloads/SHA256SUMS) · [Setup and troubleshooting](GUIDE.md) · [Windows edition](https://github.com/smartdevuk/SoYes)
 
 Run `dpkg --print-architecture` in Terminal if unsure. The packages target Debian 12 and 13 with a graphical session and current security updates. Both packages are unsigned. Installation needs internet access for the desktop and audio dependencies.
 
@@ -24,7 +24,7 @@ Run `dpkg --print-architecture` in Terminal if unsure. The packages target Debia
 **Debian desktop** — From the folder containing the downloaded package, run the following command.
 
 ```sh
-sudo apt install "./soyes_3.5.0_$(dpkg --print-architecture).deb"
+sudo apt install "./soyes_3.5.1_$(dpkg --print-architecture).deb"
 ```
 
 ## First listen

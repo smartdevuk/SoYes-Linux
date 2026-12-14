@@ -79,6 +79,8 @@ Drag the timeline to preview a frame. Release once to jump. The picture holds at
 4. You can also choose **Measure** during playback. The video pauses for the test. SoYes saves the picture delay separately for YouTube in the main room, up to **7 seconds**. If you reached the previous limit, measure again or set the slider to your reading. For example, 5.4 seconds is **5400 ms**.
 5. Drag the timeline to jump or skip ten seconds at a time. After a jump the player waits for the new picture before sending more sound. Audio already buffered by the speakers can take a moment to finish. Close the player to return to your results.
 
+If a public result opens but YouTube refuses the picture or sound, SoYes now checks for fresh streams once. Both tracks must work before you can choose **Play on** or **Measure**. If the service asks for sign-in or pauses requests, the player stops. You don't need to restart SoYes to try another recording.
+
 YouTube receives submitted searches and video IDs. Thumbnails and streams load from Google’s servers. SoYes uses an unofficial, signed-out interface that can change. It needs a recorded public video with a compatible H.264 picture and AAC soundtrack. Live streams, protected videos and videos that require signing in are unavailable. Some public videos can also be unavailable on a particular connection. If a stream fails to open, choose **Try again** when offered or select another result. Keep the player open. Only the soundtrack goes to Sonos over local HTTP. Use a trusted network. The player needs no microphone, account or tab sharing.
 
 ### Watch a browser tab (beta)
